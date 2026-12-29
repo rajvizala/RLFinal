@@ -8,12 +8,14 @@ The original notebook uses FinRL and refers to a sentiment-enriched training CSV
 
 The study runs on CPU without live market data, brokerage access, private datasets or external model calls. It leaves the notebook and its credits intact. The public repository has no verified license for reusing the notebook, so the study does not copy its code, outputs or inputs.
 
+See the [experiment protocol](reproduction/PROTOCOL.md) for split boundaries, baselines, fees and metric definitions.
+
 ## Environment smoke check
 
 From the repository root with CPython 3.11 or newer:
 
 ```sh
-python3 -I -B -m unittest discover -s reproduction/tests -v
+python3 -I -B -m unittest discover -s reproduction/tests -t . -v
 ```
 
 The smoke suite requires only the standard library. It checks the Python runtime, a deterministic calculation and a local file round trip. It needs no downloads, credentials or network access.
