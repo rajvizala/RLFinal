@@ -16,6 +16,10 @@ Start each run with one unit of cash and no positions. Use the same dates and in
 
 Charge 10 basis points per side of traded notional in the primary scenario. Evaluate 0, 10 and 25 basis points per side for cost sensitivity. For a fill, fee equals absolute quantity times execution price times basis points divided by 10,000. Charge fees on initial purchases and later rebalances, including both baseline entries. Normalize buy quantities to available cash after fees. Mark remaining positions at the final close without forced liquidation. Model no slippage, interest, taxes, leverage, or dividends.
 
+## Simulator actions
+
+Pass ordered session dates and closes for one split to `reproduction.simulator.Simulator`. Choose each action before calling `step`. A number from zero to one targets that fraction of post-fee equity in the asset. Use `None` to keep the existing share count. The simulator exposes the last completed mark for decisions and returns cash, units, signed traded notional, fees, equity and turnover after each step. Use a fresh instance for each split and fee scenario.
+
 ## Metrics
 
 Let initial equity be one unit immediately before the first trade. Record post-fee marked equity once per session. Include the initial value in the running peak and as the denominator for the first session return.
